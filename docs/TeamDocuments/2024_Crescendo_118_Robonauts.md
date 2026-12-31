@@ -1,0 +1,21 @@
+# 2024 Crescendo - Team 118 Robonauts
+
+- **Team Number:** 118
+- **Team Name:** Robonauts
+- **Year:** 2024
+- **Game:** Crescendo
+
+## Mechanisms
+
+- Energy Chain
+- intake
+- turret
+- launcher
+- adjustable pitch
+- placer
+- climber
+
+## Links
+
+- Tech Binder: https://drive.google.com/file/d/1s_-CqACjler2fxZhaxwXUQl2keefrA9z/view?usp=drive_link
+- CAD: https://www.118robonauts.org/_files/archives/209e0c_d7374ba96fed4f5e8062aaa622a7e699.zip?dn=00_0000_2024_top_robot_asm_asm.zip

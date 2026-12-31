@@ -1,11 +1,13 @@
 # Dragon Benchmarking and Best Practices
 
-A collection of benchmarking information, judge materials, robot handouts, and technical binders from FIRST Robotics teams.
+A collection of benchmarking information, judge materials, robot handouts, technical binders, team-specific resource summaries, and team best practices.
 
 ```{toctree}
 :maxdepth: 2
 :caption: Contents
 
+best-practices
+team-documents
 judge-material
 robot-handouts
 technical-binders
