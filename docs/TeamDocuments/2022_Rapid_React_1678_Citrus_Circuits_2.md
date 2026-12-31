@@ -7,7 +7,7 @@
 
 ## Mechanisms
 
-- Launcher (adjustble hood)
+- Launcher (adjustable hood)
 
 ## Links
 

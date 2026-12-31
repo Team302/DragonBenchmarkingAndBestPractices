@@ -1,3 +1,5 @@
+# Launcher
+
 |  Rules of Thumb | Link | Calculator |
 |---|---|---|
 | Rigidity | https://frcdesign.org/learning-course/stage2/2a/structure-rigidity/ | https://www.desmos.com/calculator/euvciqv3tr |
