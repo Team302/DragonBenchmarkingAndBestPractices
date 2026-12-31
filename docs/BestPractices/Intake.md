@@ -1,3 +1,5 @@
+# Intake
+
 | Rules of Thumb | Link | Calculator |
 |---|---|---|
 | Golden Rules | https://frcdesign.org/learning-course/stage2/2c/intake-golden-rules/ |  |
