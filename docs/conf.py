@@ -13,7 +13,14 @@ source_suffix = {
     ".md": "markdown",
 }
 
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = [
+    "_build",
+    "TeamDocuments/judgematerial/*.md",
+    "TeamDocuments/robothandouts/*.md",
+    "TeamDocuments/techbinders/*.md",
+    "Thumbs.db",
+    "*.DS_Store",
+]
 
 html_theme = "sphinx_rtd_theme"
 html_title = project
