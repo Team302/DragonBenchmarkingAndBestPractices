@@ -1,38 +1,199 @@
 # Arm Types
 
-| Type | Description | Pros | Cons |
-|---|---|---|---|
-| Extending Arm | Extending arms in FIRST Robotics Competition (FRC)—most commonly built as telescoping arms—use nested aluminum tubes or multi-stage slides to reach high scoring targets or climb while staying compact inside the starting perimeter. | Same architecture as elevators; COTS options available.  |  |
-| Double Jointed Arm | double-jointed arm (two pivoting links in series, often paired with a wrist or roll joint) gives you huge reach and folding flexibility inside the frame perimeter, at the cost of heavy mechanical loads and gnarly controls. Most teams only commit to one when a single pivot or elevator can't hit both low intakes and high/awkward scoring zones cleanly. | Upside: Folds compactly inside the bumper box, reaches around obstacles, and can sometimes handle both sides of the robot or multiple scoring heights (like 971 Spartan Robotics' multi-DOF setups and 6328's 2023 A-frame pivot architecture). | Downside: Full extension creates massive moment loads on the shoulder and elbow, and coupling two links together makes tuning and collision avoidance much harder. On r/FRC, one commenter even warned against building one because of the control complexity—noting that even 971 regretted the control scheme—and recommended inverse kinematics/MIMO thinking over guessing raw encoder combos. |
-| 4 Bar Linkage | uses two pivoting bars connected to a chassis tower and a floating coupler bar to move an end effector (such as a claw, wrist, or intake) along a controlled arc. | •  Opposite links share identical lengths, keeping the end effector at a constant angle relative to the floor throughout its entire range of motion. • Non-Parallel (Deploy) 4-Bar. Links have different lengths so the end effector rotates intentionally as it extends—commonly used for over-the-bumper intakes that stow vertically inside the frame perimeter and deploy flat onto the carpet.• Virtual 4-Bar (V4B). Replaces the second physical bar with a chain, belt, or cable loop between two equal-sized sprockets or pulleys, achieving the same parallel orientation with a slimmer profile and less weight. | • Simulate geometry before building. Test pivot spacing and link lengths in 2D sketches or tools like GeoGebra before cutting metal to verify clearance and reach. • Avoid over-center toggle lock. Ensure neither pivoting arm passes vertical (or aligns straight with the driving actuator) during travel, which can cause the mechanism to lock up or collapse backward.• Power and rigidity. Drive one lower pivot using a high-reduction gearbox (such as planetary stages paired with chain or gear reductions) and tie left/right sides together with rigid cross-tubes to prevent twisting under load.• Study proven CAD models. Reference open-source designs like those cataloged on FRCDesign.org (such as Team 1678 and Team 6800) to see how teams package bearings, hard stops, and motor mounts. |
-| Double Reverse 4 Bar Linkage | double four-bar arm—most commonly built as a Double Reverse Four-Bar (DR4B)—stacks two four-bar linkages in opposite directions to achieve high vertical lift while keeping the end effector level and eliminating horizontal arc swing. | • Parallelogram Geometry. Each stage consists of two parallel bars of equal length. Because opposite sides stay parallel throughout the range of motion, the mounting plate for your intake or claw remains flat and level at every height. • Canceling Horizontal Drift. A single four-bar moves in an arc, pushing the manipulator forward and backward as it rises. By stacking a second four-bar facing the opposite direction and linking them with meshing gears at the middle joint, the horizontal arcs cancel each other out, producing straight vertical travel. • Nested Packaging. When lowered, the upper stage folds alongside or inside the lower stage, allowing a tall lift to fit cleanly within FRC frame perimeter and starting height limits. | • Joint Rigidity & Slop. Standard COTS axles can twist under FRC loads. Use large-diameter hex shafts, shoulder bolts, or double-shear bearing blocks at every pivot to prevent slop from compounding across the eight joints. • Cross-Bracing. A DR4B has many moving links and can easily rack (twist side-to-side) when hit. Connect the left and right towers with rigid gusseted crossbars—especially at the middle moving joint—without obstructing the nested linkages.• Counterbalancing. Gravity exerts maximum torque on the arm when the bars are horizontal. Use surgical tubing, constant-force springs, or heavy-duty rubber bands stretched across the diagonals of the parallelograms to offset the weight of the linkages and manipulator.• Motor Placement. Mounting motors on the stationary base tower reduces moving mass, whereas mounting them at the middle joint directly drives the synchronizing gears and reduces backlash.• Clearance & Chain Alternatives. |
-| Pink Arm | Popularized by FRC Team 233 (The Pink Team), the classic Pink Arm is a mid-pivot telescoping arm where the axis of rotation is mounted near the middle of the outer stage rather than at the very bottom. | • Mid-Pivot Geometry. Because the arm pivots near its center of gravity, the motor torque required to lift the arm is drastically reduced compared to an end-pivoted arm.• Over-the-Top Reach. A mid-pivot arm can easily swing over the top of the robot to score on both the front and back sides without needing a turret or turning the drivetrain around.• Sheet Metal / Tube Construction. Team 233 traditionally constructs their stages from water-jetted, bent sheet metal fastened into rectangular box tubes so individual sides can be unbolted for quick internal repairs. | Trade-offs. Because the bottom tail of the arm swings down inside the chassis when the top swings up, it takes up significant central volume in the drivetrain and bellypan, leaving less room for ground intakes or low-mounted electronics. |
-| 2910 Arm | Refined by FRC Team 2910 (Jack in the Bot)—notably on their 2023 robot Phantom and 2025 World Championship-winning robot Spectre—the 2910 Arm is a low-pivot, compact telescoping arm engineered for extreme cycle speed and low center of gravity. | • End-Pivot on an A-Frame. Unlike the Pink Arm, the 2910 Arm pivots at the base end of the outer stage using a heavy-duty dead axle mounted across low-profile A-frames.• Chassis-Mounted Gearboxes. To keep the swinging mass as light as possible and lower the robot's center of gravity, Team 2910 mounts both the pivot and extension gearboxes directly inside the drivebase, routing power concentric with the pivot axle.• Active Cascade Extension. Instead of relying on constant-force springs (which can be bulky or fail under high-speed cyclic loads), the 2910 Arm uses a motor-driven chain and Dyneema rope cascade system for rapid, active extension and retraction.• 3 Degrees of Freedom (DoF). It typically pairs shoulder rotation and two-stage extension with an active rotational wrist at the tip (often dubbed the "Yoshi tongue" when rapidly extending to score). | Trade-offs. Because it pivots from one end, it faces high cantilevered loads, requiring rigid custom CNC-machined bearing blocks, thick pivot plates, and often a front ballast counterweight (such as a 10 lb brass bar) to prevent tipping at full extension. |
-| 330 Arm |  a single-degree-of-freedom (1-DOF), single-jointed end-pivot arm mounted high at the rear of the robot. Named after the legendary Southern California team FRC Team 330 (The Beach Bots), who popularized the archetype on their 2005 and 2007 robots, this design is prized for its mechanical simplicity, durability, and fast cycle times. | • High Rear Pivot. The main rotational joint is mounted on a tall superstructure (tower) at the back of the chassis. This allows the arm to sweep forward over the drivetrain to intake from the ground and reach high scoring targets without needing an elevator or telescoping stages.• Single Degree of Freedom (1-DOF). The classic 330 arm relies on a single main pivot joint rather than complex multi-jointed linkages, drastically reducing weight, wiring, and points of failure. (Note: On Chief Delphi, community members have mixed opinions on strict definitions, pointing out that Team 330 itself frequently built variations—such as bottom-pivot arms in 2016 and multi-jointed arms in 2015 and 2018).• Chain-and-Sprocket Drive. The pivot is traditionally driven by a high-reduction gearbox paired with a heavy-duty chain and large sprocket mounted directly to the arm tube. Using #35 chain (or double-strand #25) provides high torque capacity and eliminates belt-skipping under heavy shock loads.• Over-the-Top Intake & Scoring. Because the pivot sits high and far back, a single sweeping arc lets the end-effector pick up game pieces off the floor in front of the bumpers and immediately swing up to score, often without needing a separate ground intake or passthrough. |  |
-| Sushi Arm | a "sushi arm" is a high-pivot, single-stage telescoping arm that stows vertically between its supporting uprights. Named after FRC Team 7461 (Sushi Squad), who popularized the design during the 2023 CHARGED UP season, it is a specialized subcategory of the classic "330 arm" (named after Team 330, The Beach Bots). | • High End-Pivot. The arm rotates from a pivot point mounted near the top of a tall vertical tower, allowing it to swing up and over the robot's perimeter to score at high elevations.• Single-Stage Telescoping. Unlike a standard 330 arm (which is a single rigid bar), a sushi arm includes a linear extension—often built using commercial off-the-shelf (COTS) tubing like the AndyMark Climber-in-a-Box and driven by either pneumatic cylinders or a motorized rigging system.• Vertical Stowing. When retracted, the arm tucks straight down between the structural uprights of the tower. This keeps the center of gravity centralized and protects the manipulator inside the frame perimeter during transit.• Dead-Axle Drive. The main pivot commonly utilizes a heavy-duty dead-axle setup (such as a MAXPlanetary gearbox) so the structural shaft supports the bending loads of the extended arm while the drivetrain or sprockets transfer torque independently. |  |
+## Extending Arm
 
+Extending arms in FIRST Robotics Competition (FRC), most commonly built as telescoping arms, use nested aluminum tubes or multi-stage slides to reach high scoring targets or climb while staying compact inside the starting perimeter.
 
+### Pros
 
-Common Extending Arm Architectures
+- Uses an architecture similar to elevators.
+- COTS options are available.
+- Nested stages allow reach while maintaining a compact starting configuration.
 
-• Telescoping Tube Arms. Nested aluminum box tubing (such as 2" outer, 1.5" middle, and 1" inner) slides smoothly using roller bearings or low-friction plastic slider blocks.
-• Cascading & Continuous Elevators. Parallel stages linked by chain, belt, or high-strength cord (like Dyneema) lift game pieces vertically or at a fixed angle.
-• Articulated (Jointed) Arms. Two or more rigid segments connected by a powered elbow joint allow the robot to reach over obstacles without needing linear slides.
+### Cons
 
-Actuation Methods
+- Nested tubes can fail if they become bent.
+- Sliding stages require proper support, guidance, and preload control.
 
-• Active Extension & Retraction. A motor drives a continuous loop of chain, belt, or cascade rigging—or a rack-and-pinion gear—to power the arm both out and back in.
-• Passive Extension ("Spring Out, Winch Back"). Constant-force springs extend the lightweight stages automatically, while a motorized winch spooling Dyneema rope pulls the arm down under heavy load (popular for endgame climbers). | Tube-in-Tube options can fail when tubes are bent.  |
-| Single Jointed Arm | A single-jointed arm is the simplest, lightest, and most reliable pivoting mechanism in FRC, rotating around a single fixed axis to move an intake or end-effector between set angles. | • Dead-Axle Pivot. Most competitive teams clamp a stationary 0.5-inch hex shaft to the robot's vertical superstructure towers and press flanged bearings directly into the arm tube. This eliminates shaft twist, supports heavy side loads, and lets you mount an absolute encoder directly on the pivot axis.
-• Tubing & Weight Reduction. Use 2x1 inch aluminum box tubing (such as REV MAXTube or AndyMark pre-drilled tubing) with pocketed cutouts. Keep the end-effector as light as possible because mass at the tip multiplies the torque required at the pivot.
-• Final Drive Stage. Mount a large sprocket or gear directly to the arm near the pivot. Driving the arm with #25 or #35 roller chain from a planetary gearbox (like a REV MAXPlanetary or WCP Gearbox) isolates the motor from impact shock loads.
-• Counterbalancing. Add constant-force springs, surgical tubing, or gas struts anchored off-center from the pivot to offset gravity, reducing motor current draw and brownout risk. 
-Gearbox & Torque Sizing
+### Common Architectures
 
-• Worst-Case Load. Gravity exerts maximum torque when the arm is horizontal (τ = m ⋅ g ⋅ r, summed for both the arm's center of mass and the game piece at the tip).
-• Target Continuous Torque. Size your gear reduction so the motor only needs 20% to 25% of its stall torque to hold the arm horizontal. Typical FRC single-jointed arms use total reductions between 40:1 and 100:1 depending on arm length and payload.
+- **Telescoping tube arms:** Nested aluminum box tubing, commonly 2-inch outer, 1.5-inch middle, and 1-inch inner stages, slides on roller bearings or low-friction plastic blocks.
+- **Cascading or continuous elevators:** Parallel stages linked by chain, belt, or Dyneema-style cord move vertically or at a fixed angle.
+- **Articulated arms:** Two or more rigid segments connected by powered joints reach over obstacles without linear slides.
 
-Control & Software (WPILib)
+### Actuation Methods
 
-• Absolute Position Feedback. Pair a relative motor encoder with a 1:1 absolute encoder (such as a REV Through Bore Encoder or CTRE CANcoder) on the pivot shaft so the robot knows its exact angle immediately upon power-up.
-• Cosine Gravity Feedforward. Because gravitational torque varies with the cosine of the arm's angle from horizontal, standard PID alone will overshoot going down and sag going up. Use WPILib's ArmFeedforward (which applies a \(k_G \cdot \cos(\theta)\) term) combined with ProfiledPIDController or Motion Magic for smooth, repeatable setpoints.
+- **Active extension and retraction:** A motor drives chain, belt, cascade rigging, or rack-and-pinion gearing to extend and retract the arm.
+- **Passive extension:** Constant-force springs extend lightweight stages automatically, while a motorized winch retracts the arm.
+
+## Double-Jointed Arm
+
+A double-jointed arm uses two pivoting links in series, often paired with a wrist or roll joint. It provides substantial reach and folding flexibility inside the bumper perimeter, but creates heavy loads and complex controls.
+
+### Pros
+
+- Folds compactly inside the bumper box.
+- Reaches around obstacles.
+- Can reach multiple scoring heights or both sides of the robot.
+
+### Cons
+
+- Full extension creates high moment loads on the shoulder and elbow.
+- Coupled links make tuning and collision avoidance difficult.
+- Control complexity is significantly higher than for a single-jointed arm.
+
+## 4-Bar Linkage
+
+A 4-bar linkage uses two pivoting bars connected to a chassis tower and a floating coupler bar to move an end effector along a controlled arc.
+
+### Pros
+
+- **Parallel 4-bar:** Opposite links have equal lengths, keeping the end effector at a constant angle throughout the range of motion.
+- **Non-parallel deploy 4-bar:** Different link lengths intentionally rotate the end effector and are commonly used for over-the-bumper intakes.
+- **Virtual 4-bar:** A chain, belt, or cable loop between equal-sized sprockets achieves similar motion with a slimmer profile and less weight.
+
+### Cons
+
+- Geometry must be simulated before cutting metal to verify clearance and reach.
+- An over-center linkage can lock or collapse unexpectedly.
+- Left and right sides require rigid cross-tubes to prevent twisting.
+
+### Construction Guidance
+
+- Drive one lower pivot with a high-reduction gearbox, chain, or gears.
+- Tie both sides together to prevent racking.
+- Reference proven CAD models when selecting bearings, hard stops, and motor mounts.
+
+## Double Reverse 4-Bar Linkage
+
+A double reverse 4-bar linkage stacks two 4-bar linkages in opposite directions. It provides high vertical lift while keeping the end effector level and reducing horizontal arc swing.
+
+### Pros
+
+- **Parallelogram geometry:** The mounting plate remains flat and level at every height.
+- **Reduced horizontal drift:** Opposing horizontal arcs cancel each other, producing straighter vertical travel.
+- **Compact nested packaging:** The upper stage folds alongside or inside the lower stage.
+
+### Cons
+
+- Standard COTS axles can twist under load.
+- Multiple joints can develop slop and compound across the mechanism.
+- The structure requires substantial cross-bracing to prevent racking.
+- Gravity produces maximum torque when the bars are horizontal.
+- Large numbers of pivot joints require careful clearance management.
+
+### Construction Guidance
+
+- Use large-diameter shafts, shoulder bolts, or double-shear bearing blocks.
+- Add rigid gusseted crossbars at the middle moving joint and other critical locations.
+- Use springs or rubber bands to counterbalance gravity where appropriate.
+- Consider mounting motors on the stationary base or middle joint based on moving-mass and backlash priorities.
+
+## Pink Arm
+
+Popularized by FRC Team 233, the Pink Arm is a mid-pivot telescoping arm with the axis of rotation near the middle of the outer stage rather than at the bottom.
+
+### Pros
+
+- Mid-pivot geometry reduces motor torque compared with an end-pivot arm.
+- The arm can reach over the top of the robot and score on either side.
+- Sheet-metal and tube construction allows individual sides to be unbolted for repair.
+
+### Cons
+
+- The bottom tail of the arm swings into the chassis.
+- It consumes significant central chassis volume.
+- It leaves less packaging space for intakes and low-mounted electronics.
+
+## 2910 Arm
+
+Refined by FRC Team 2910, the 2910 Arm is a low-pivot, compact telescoping arm designed for cycle speed and a low center of gravity.
+
+### Pros
+
+- The end pivot uses a low-profile A-frame and heavy-duty dead axle.
+- Chassis-mounted gearboxes keep moving mass low and lower the robot's center of gravity.
+- An active cascade extension provides rapid extension and retraction without relying only on springs.
+- It commonly provides shoulder rotation, telescoping, and wrist degrees of freedom.
+
+### Cons
+
+- End-pivot geometry creates high cantilevered loads.
+- It requires rigid bearing blocks and thick pivot plates.
+- A front ballast counterweight may be needed to prevent tipping at full extension.
+
+## 330 Arm
+
+Named after FRC Team 330, the 330 Arm is a single-degree-of-freedom, single-jointed arm mounted high at the rear of the robot.
+
+### Pros
+
+- The high rear pivot allows the arm to sweep forward over the drivetrain.
+- A single joint reduces weight and the number of control and failure points.
+- Chain-and-sprocket drives provide high torque capacity and resist belt skipping.
+- The sweeping motion can support both ground intake and high scoring.
+
+### Cons
+
+- Historical Team 330 designs have varied significantly, so strict archetype definitions can be misleading.
+- A rigid arm cannot reach around obstacles as flexibly as a multi-jointed or extending mechanism.
+
+## Sushi Arm
+
+Popularized by FRC Team 7461, a sushi arm is a high-pivot, single-stage telescoping arm that stows vertically between supporting uprights. It is a specialized form of the classic 330-style arm.
+
+### Pros
+
+- A high end pivot allows the arm to swing over the robot perimeter.
+- Single-stage telescoping provides additional reach without a full elevator.
+- Vertical stowing keeps the arm protected inside the frame perimeter.
+- A dead-axle pivot transfers bending loads to the structure while torque is transferred independently.
+
+### Cons
+
+- The arm requires a tall vertical superstructure.
+- Telescoping stages add guidance, cable-routing, and failure points.
+- It must maintain sufficient clearance while stowing and rotating.
+
+## Single-Jointed Arm
+
+A single-jointed arm rotates around one fixed axis to move an intake or end effector between set angles. It is generally the simplest, lightest, and most reliable pivoting mechanism.
+
+### Pros
+
+- Dead-axle pivots support heavy side loads and reduce shaft twist.
+- Lightweight tubing and pocketed cutouts reduce moving mass.
+- A large sprocket or gear mounted near the pivot can isolate the gearbox from impact loads.
+- Springs or gas struts can counterbalance gravity and reduce motor current.
+- Absolute encoder feedback provides known position immediately after startup.
+
+### Cons
+
+- Gravity exerts maximum torque when the arm is horizontal.
+- Arm length and end-effector mass strongly affect torque requirements.
+- PID control alone may overshoot or sag when angle changes alter gravitational torque.
+
+### Construction Guidance
+
+- Clamp the pivot shaft to the robot superstructure and use flanged bearings in the arm.
+- Use 2-by-1-inch aluminum box tubing and pocket it to reduce weight.
+- Mount a large sprocket or gear at the pivot and drive it with chain and a planetary gearbox.
+- Use constant-force springs, surgical tubing, or gas struts to counterbalance where appropriate.
+
+### Gearbox and Torque Sizing
+
+- Calculate worst-case torque for both arm center-of-mass and game-piece position:
+
+  $$\tau = mgr$$
+
+- Size the reduction so the motor uses only approximately 20–25% of stall torque to hold the arm horizontal.
+- Typical reductions range from 40:1 to 100:1, depending on arm length and payload.
+
+### Control and Software
+
+- Combine a motor encoder with a 1:1 absolute encoder on the pivot axis.
+- Use an arm feedforward term based on the arm angle:
+
+  $$F_{gravity} = k_G \cdot \cos(\theta)$$
+
+- Combine feedforward with a profiled PID controller or motion profile for repeatable setpoints.
