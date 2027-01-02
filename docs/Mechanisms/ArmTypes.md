@@ -1,30 +1,49 @@
 # Arm Types
 
-## Extending Arm
 
-Extending arms in FIRST Robotics Competition (FRC), most commonly built as telescoping arms, use nested aluminum tubes or multi-stage slides to reach high scoring targets or climb while staying compact inside the starting perimeter.
+
+## Single-Jointed Arm
+
+A single-jointed arm rotates around one fixed axis to move an intake or end effector between set angles. It is generally the simplest, lightest, and most reliable pivoting mechanism.
 
 ### Pros
 
-- Uses an architecture similar to elevators.
-- COTS options are available.
-- Nested stages allow reach while maintaining a compact starting configuration.
+- Dead-axle pivots support heavy side loads and reduce shaft twist.
+- Lightweight tubing and pocketed cutouts reduce moving mass.
+- A large sprocket or gear mounted near the pivot can isolate the gearbox from impact loads.
+- Springs or gas struts can counterbalance gravity and reduce motor current.
+- Absolute encoder feedback provides known position immediately after startup.
 
 ### Cons
 
-- Nested tubes can fail if they become bent.
-- Sliding stages require proper support, guidance, and preload control.
+- Gravity exerts maximum torque when the arm is horizontal.
+- Arm length and end-effector mass strongly affect torque requirements.
+- PID control alone may overshoot or sag when angle changes alter gravitational torque.
 
-### Common Architectures
+### Construction Guidance
 
-- **Telescoping tube arms:** Nested aluminum box tubing, commonly 2-inch outer, 1.5-inch middle, and 1-inch inner stages, slides on roller bearings or low-friction plastic blocks.
-- **Cascading or continuous elevators:** Parallel stages linked by chain, belt, or Dyneema-style cord move vertically or at a fixed angle.
-- **Articulated arms:** Two or more rigid segments connected by powered joints reach over obstacles without linear slides.
+- Clamp the pivot shaft to the robot superstructure and use flanged bearings in the arm.
+- Use 2-by-1-inch aluminum box tubing and pocket it to reduce weight.
+- Mount a large sprocket or gear at the pivot and drive it with chain and a planetary gearbox.
+- Use constant-force springs, surgical tubing, or gas struts to counterbalance where appropriate.
 
-### Actuation Methods
+### Gearbox and Torque Sizing
 
-- **Active extension and retraction:** A motor drives chain, belt, cascade rigging, or rack-and-pinion gearing to extend and retract the arm.
-- **Passive extension:** Constant-force springs extend lightweight stages automatically, while a motorized winch retracts the arm.
+- Calculate worst-case torque for both arm center-of-mass and game-piece position:
+
+  $$\tau = mgr$$
+
+- Size the reduction so the motor uses only approximately 20–25% of stall torque to hold the arm horizontal.
+- Typical reductions range from 40:1 to 100:1, depending on arm length and payload.
+
+### Control and Software
+
+- Combine a motor encoder with a 1:1 absolute encoder on the pivot axis.
+- Use an arm feedforward term based on the arm angle:
+
+  $$F_{gravity} = k_G \cdot \cos(\theta)$$
+
+- Combine feedforward with a profiled PID controller or motion profile for repeatable setpoints.
 
 ## Double-Jointed Arm
 
@@ -155,45 +174,28 @@ Popularized by FRC Team 7461, a sushi arm is a high-pivot, single-stage telescop
 - Telescoping stages add guidance, cable-routing, and failure points.
 - It must maintain sufficient clearance while stowing and rotating.
 
-## Single-Jointed Arm
+## Extending Arm
 
-A single-jointed arm rotates around one fixed axis to move an intake or end effector between set angles. It is generally the simplest, lightest, and most reliable pivoting mechanism.
+Extending arms in FIRST Robotics Competition (FRC), most commonly built as telescoping arms, use nested aluminum tubes or multi-stage slides to reach high scoring targets or climb while staying compact inside the starting perimeter.
 
 ### Pros
 
-- Dead-axle pivots support heavy side loads and reduce shaft twist.
-- Lightweight tubing and pocketed cutouts reduce moving mass.
-- A large sprocket or gear mounted near the pivot can isolate the gearbox from impact loads.
-- Springs or gas struts can counterbalance gravity and reduce motor current.
-- Absolute encoder feedback provides known position immediately after startup.
+- Uses an architecture similar to elevators.
+- COTS options are available.
+- Nested stages allow reach while maintaining a compact starting configuration.
 
 ### Cons
 
-- Gravity exerts maximum torque when the arm is horizontal.
-- Arm length and end-effector mass strongly affect torque requirements.
-- PID control alone may overshoot or sag when angle changes alter gravitational torque.
+- Nested tubes can fail if they become bent.
+- Sliding stages require proper support, guidance, and preload control.
 
-### Construction Guidance
+### Common Architectures
 
-- Clamp the pivot shaft to the robot superstructure and use flanged bearings in the arm.
-- Use 2-by-1-inch aluminum box tubing and pocket it to reduce weight.
-- Mount a large sprocket or gear at the pivot and drive it with chain and a planetary gearbox.
-- Use constant-force springs, surgical tubing, or gas struts to counterbalance where appropriate.
+- **Telescoping tube arms:** Nested aluminum box tubing, commonly 2-inch outer, 1.5-inch middle, and 1-inch inner stages, slides on roller bearings or low-friction plastic blocks.
+- **Cascading or continuous elevators:** Parallel stages linked by chain, belt, or Dyneema-style cord move vertically or at a fixed angle.
+- **Articulated arms:** Two or more rigid segments connected by powered joints reach over obstacles without linear slides.
 
-### Gearbox and Torque Sizing
+### Actuation Methods
 
-- Calculate worst-case torque for both arm center-of-mass and game-piece position:
-
-  $$\tau = mgr$$
-
-- Size the reduction so the motor uses only approximately 20–25% of stall torque to hold the arm horizontal.
-- Typical reductions range from 40:1 to 100:1, depending on arm length and payload.
-
-### Control and Software
-
-- Combine a motor encoder with a 1:1 absolute encoder on the pivot axis.
-- Use an arm feedforward term based on the arm angle:
-
-  $$F_{gravity} = k_G \cdot \cos(\theta)$$
-
-- Combine feedforward with a profiled PID controller or motion profile for repeatable setpoints.
+- **Active extension and retraction:** A motor drives chain, belt, cascade rigging, or rack-and-pinion gearing to extend and retract the arm.
+- **Passive extension:** Constant-force springs extend lightweight stages automatically, while a motorized winch retracts the arm.
