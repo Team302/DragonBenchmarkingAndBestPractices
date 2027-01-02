@@ -15,9 +15,9 @@ source_suffix = {
 
 exclude_patterns = [
     "_build",
-    "TeamDocuments/judgematerial/*.md",
-    "TeamDocuments/robothandouts/*.md",
-    "TeamDocuments/techbinders/*.md",
+    "Mechanisms/ReferenceDocuments/judgematerial/*.md",
+    "Mechanisms/ReferenceDocuments/robothandouts/*.md",
+    "Mechanisms/ReferenceDocuments/techbinders/*.md",
     "Thumbs.db",
     "*.DS_Store",
 ]

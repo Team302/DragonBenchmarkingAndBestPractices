@@ -7,7 +7,6 @@ A collection of benchmarking information, judge materials, robot handouts, techn
 :caption: Contents
 
 mechanism-types
-best-practices
 team-documents
 judge-material
 robot-handouts

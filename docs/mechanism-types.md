@@ -5,5 +5,5 @@
 :titlesonly:
 :glob:
 
-MechanismTypes/*
+Mechanisms/*
 ```
